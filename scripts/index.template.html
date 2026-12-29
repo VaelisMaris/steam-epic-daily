@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Steam / Epic 每日免费与特惠</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f9; --fg: #11161e; --muted: #5f6b7c; --card: #ffffff;
+    --line: #e1e6ee; --accent: #2b6fe4; --green: #0f7a3d; --green-bg: #e2f4e8;
+    --purple: #6b46d6; --blue: #2563c9; --shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f16; --fg: #e9edf5; --muted: #8b95a7; --card: #131923;
+      --line: #202836; --accent: #5aa2ff; --green: #7ee787; --green-bg: #12321f;
+      --purple: #a78bfa; --blue: #7cc4ff; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 16px 56px; }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 30px; letter-spacing: -.5px; line-height: 1.2; }
+  .hero .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .hero .time { margin: 0; color: var(--muted); font-size: 12.5px; text-align: right; }
+
+  .sec-title { display: flex; align-items: center; gap: 9px; margin: 30px 0 12px; font-size: 18px; font-weight: 700; }
+  .sec-title .dot { width: 4px; height: 18px; border-radius: 2px; background: var(--accent); flex: none; }
+  .sec-title .en { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .sec-title.epic .dot { background: var(--purple); }
+  .sec-title.free .dot { background: var(--blue); }
+  .sec-title.deal .dot { background: var(--green); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+  .card {
+    display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .cover { display: block; aspect-ratio: 16 / 9; background: #1b2230; }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+  .card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .desc {
+    margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .until { font-size: 12.5px; color: var(--muted); }
+  .btn {
+    flex: none; text-decoration: none; font-size: 13px; font-weight: 600; color: #fff;
+    background: var(--accent); border-radius: 999px; padding: 6px 13px;
+  }
+  .note { margin: 10px 2px 0; color: var(--muted); font-size: 13px; }
+  .empty { margin: 4px 2px; color: var(--muted); font-size: 14px; }
+
+  .deals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .deal {
+    display: flex; align-items: center; gap: 12px; background: var(--card); min-width: 0;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow);
+  }
+  .deal .thumb { flex: none; width: 92px; height: 43px; border-radius: 8px; overflow: hidden; background: #1b2230; display: block; }
+  .deal .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .deal .main { flex: 1; min-width: 0; }
+  .deal .name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deal .name:hover { color: var(--accent); }
+  .deal .end { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .deal .price { flex: none; text-align: right; line-height: 1.25; }
+  .deal .off {
+    display: inline-block; background: var(--green-bg); color: var(--green); font-size: 12.5px;
+    font-weight: 700; border-radius: 6px; padding: 2px 7px;
+  }
+  .deal .now { display: block; color: var(--green); font-size: 15px; font-weight: 700; }
+  .deal .old { display: block; color: var(--muted); font-size: 11.5px; text-decoration: line-through; }
+
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>今天送什么</h1>
+      <p class="sub">Steam 限时免费 · Epic 每周免费 · 热门折扣</p>
+    </div>
+    <p class="time">更新于 <span id="updated"></span><br>每天早上 7 点自动更新</p>
+  </header>
+
+  <main id="app">
+    <noscript><p class="empty">这个页面需要 JavaScript 才能显示。</p></noscript>
+  </main>
+
+  <footer>
+    <p>数据来自 Steam 商店与 Epic Games Store 的公开接口，价格与活动以商店页面为准。</p>
+    <p>只做汇总展示，不涉及任何账号或购买行为。</p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">__GAME_DATA__</script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var data;
+  try {
+    data = JSON.parse(document.getElementById('data').textContent);
+  } catch (err) {
+    app.innerHTML = '<p class="empty">数据还没生成，等下一次自动更新。</p>';
+    return;
+  }
+
+  document.getElementById('updated').textContent = data.updated_text || '';
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function img(url, alt) {
+    if (!url) return '';
+    return '<img src="' + esc(url) + '" alt="' + esc(alt) + '" loading="lazy" ' +
+      'onerror="this.style.display=\'none\'">';
+  }
+
+  function epicCard(item) {
+    var desc = item.desc ? '<p class="desc">' + esc(item.desc) + '</p>' : '';
+    return (
+      '<article class="card">' +
+        '<a class="cover" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + img(item.image, item.title) + '</a>' +
+        '<div class="card-body">' +
+          '<h3><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a></h3>' +
+          desc +
+          '<div class="meta">' +
+            '<span class="until">' + esc(item.until) + ' 截止' + (item.left ? ' · ' + esc(item.left) : '') + '</span>' +
+            '<a class="btn" href="' + esc(item.url) + '" target="_blank" rel="noopener">去领取</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function freeCard(item) {
+    return (
+      '<article class="card">' +
+        '<a class="cover" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + img(item.image, item.title) + '</a>' +
+        '<div class="card-body">' +
+          '<h3><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a></h3>' +
+          '<div class="meta">' +
+            '<span class="until">限时免费领取</span>' +
+            '<a class="btn" href="' + esc(item.url) + '" target="_blank" rel="noopener">去领取</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function dealRow(item) {
+    return (
+      '<li class="deal">' +
+        '<a class="thumb" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + img(item.image, item.title) + '</a>' +
+        '<div class="main">' +
+          '<a class="name" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>' +
+          (item.until ? '<span class="end">' + esc(item.until) + ' 截止</span>' : '') +
+        '</div>' +
+        '<div class="price">' +
+          '<span class="off">-' + esc(item.discount) + '%</span>' +
+          '<span class="now">' + esc(item.final) + '</span>' +
+          '<span class="old">' + esc(item.original) + '</span>' +
+        '</div>' +
+      '</li>'
+    );
+  }
+
+  var html = '';
+  var ok = data.ok || {};
+
+  html += '<h2 class="sec-title epic"><span class="dot"></span>Epic 每周免费<span class="en">EPIC GAMES</span></h2>';
+  if (data.epic_current && data.epic_current.length) {
+    html += '<div class="cards">' + data.epic_current.map(epicCard).join('') + '</div>';
+  } else {
+    html += '<p class="empty">' + (ok.epic === false ? 'Epic 数据这次没抓到，下一次更新会补上。' : '这周 Epic 的免费游戏还没公布，晚点再来看看。') + '</p>';
+  }
+  if (data.epic_upcoming && data.epic_upcoming.length) {
+    html += data.epic_upcoming.map(function (item) {
+      return '<p class="note">下一款：' + esc(item.title) + '，' + esc(item.starts) + ' 开始免费（到 ' + esc(item.until) + '）。</p>';
+    }).join('');
+  }
+
+  html += '<h2 class="sec-title free"><span class="dot"></span>Steam 限时免费<span class="en">FREE TO KEEP</span></h2>';
+  if (data.steam_free && data.steam_free.length) {
+    html += '<div class="cards">' + data.steam_free.map(freeCard).join('') + '</div>';
+  } else {
+    html += '<p class="empty">' + (ok.steam_free === false ? 'Steam 限免信息这次没抓到，下一次更新会补上。' : '今天 Steam 没有限时免费的游戏，蹲一下明天。') + '</p>';
+  }
+
+  html += '<h2 class="sec-title deal"><span class="dot"></span>Steam 热门折扣<span class="en">TOP DEALS</span></h2>';
+  if (data.steam_deals && data.steam_deals.length) {
+    html += '<ul class="deals">' + data.steam_deals.map(dealRow).join('') + '</ul>';
+  } else {
+    html += '<p class="empty">' + (ok.steam_deals === false ? 'Steam 折扣信息这次没抓到，下一次更新会补上。' : '暂时没有特价。') + '</p>';
+  }
+
+  if (data.errors && data.errors.length) {
+    html += '<p class="note">部分数据这次没抓到，下一次更新会自己补上。</p>';
+  }
+
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>
