@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T07:27:18+08:00",
-  "updated_text": "01-01 07:27",
-  "date_text": "1 月 1 日",
+  "updated_at": "2027-01-02T07:26:30+08:00",
+  "updated_text": "01-02 07:26",
+  "date_text": "1 月 2 日",
   "epic_current": [
     {
       "title": "PAYDAY 3",
@@ -10,24 +10,24 @@
       "image": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
       "until": "01-08 00:00",
       "until_iso": "2027-01-07T16:00:00+00:00",
-      "left": "剩 6 天"
+      "left": "剩 5 天"
     }
   ],
   "epic_upcoming": [],
   "steam_free": [
     {
-      "id": "222621",
-      "title": "The Holiday Express",
-      "url": "https://store.steampowered.com/app/222621/",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/capsule_231x87.jpg?t=1796406978",
-      "until": "",
-      "left": "限时免费"
-    },
-    {
       "id": "4680240",
       "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
       "url": "https://store.steampowered.com/app/4680240/",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/d6c59494bea4abd45524321592fa57d750568a9f/capsule_231x87.jpg?t=1797532564",
+      "until": "",
+      "left": "限时免费"
+    },
+    {
+      "id": "222621",
+      "title": "The Holiday Express",
+      "url": "https://store.steampowered.com/app/222621/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/capsule_231x87.jpg?t=1796406978",
       "until": "",
       "left": "限时免费"
     }
@@ -41,6 +41,16 @@
       "discount": 35,
       "original": "¥268",
       "final": "¥174.20",
+      "until": "01-05 02:00"
+    },
+    {
+      "id": 1174180,
+      "title": "Red Dead Redemption 2",
+      "url": "https://store.steampowered.com/app/1174180/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "discount": 75,
+      "original": "¥279",
+      "final": "¥69.75",
       "until": "01-05 02:00"
     },
     {
@@ -81,16 +91,6 @@
       "discount": 70,
       "original": "¥298",
       "final": "¥89.40",
-      "until": "01-05 02:00"
-    },
-    {
-      "id": 1174180,
-      "title": "Red Dead Redemption 2",
-      "url": "https://store.steampowered.com/app/1174180/",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
-      "discount": 75,
-      "original": "¥279",
-      "final": "¥69.75",
       "until": "01-05 02:00"
     },
     {
